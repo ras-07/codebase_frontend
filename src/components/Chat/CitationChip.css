@@ -1,0 +1,41 @@
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-tertiary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.citation-chip:hover {
+  background-color: rgba(88, 166, 255, 0.1);
+  border-color: rgba(88, 166, 255, 0.4);
+  color: var(--accent-blue);
+}
+
+.citation-chip svg {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.citation-chip:hover svg {
+  color: var(--accent-blue);
+}
+
+.citation-chip-path {
+  font-weight: 500;
+}
+
+.citation-chip-lines {
+  color: var(--text-tertiary);
+}
+
+.citation-chip:hover .citation-chip-lines {
+  color: var(--accent-blue);
+  opacity: 0.8;
+}

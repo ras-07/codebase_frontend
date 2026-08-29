@@ -1,0 +1,199 @@
+.ingest-screen {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #161b22 0%, #0d1117 60%);
+  padding: 24px;
+}
+
+.ingest-container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 400ms ease;
+}
+
+.ingest-logo {
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+.ingest-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.ingest-subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 32px;
+  max-width: 420px;
+}
+
+.ingest-input-group {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ingest-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ingest-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.ingest-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 40px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ingest-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+}
+
+.ingest-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.ingest-input:disabled {
+  opacity: 0.6;
+}
+
+.ingest-button {
+  height: 44px;
+  padding: 0 20px;
+  background-color: #238636;
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.ingest-button:not(:disabled):hover {
+  background-color: #2ea043;
+}
+
+.ingest-button:disabled {
+  background-color: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.ingest-spinner {
+  animation: spin 800ms linear infinite;
+}
+
+.ingest-error {
+  color: var(--accent-red);
+  font-size: 13px;
+  margin-bottom: 8px;
+  animation: fadeIn 200ms ease;
+}
+
+.ingest-progress {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ingest-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  position: relative;
+}
+
+.ingest-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  background-color: var(--bg-tertiary);
+  transition: all var(--transition-base);
+}
+
+.ingest-step.active .ingest-step-icon {
+  color: var(--accent-blue);
+  background-color: rgba(88, 166, 255, 0.1);
+}
+
+.ingest-step.done .ingest-step-icon {
+  color: var(--accent-green);
+  background-color: rgba(63, 185, 80, 0.1);
+}
+
+.ingest-step-label {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.ingest-step.active .ingest-step-label {
+  color: var(--text-primary);
+}
+
+.ingest-step.done .ingest-step-label {
+  color: var(--text-secondary);
+}
+
+.ingest-step-line {
+  position: absolute;
+  left: 16px;
+  top: 40px;
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-default);
+  transition: background-color var(--transition-base);
+}
+
+.ingest-step-line.done {
+  background-color: var(--accent-green);
+}
+
+.ingest-footer {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.ingest-footer p {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
