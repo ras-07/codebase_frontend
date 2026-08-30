@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Github, Loader2, CheckCircle2, FileCode, Brain, GitBranch } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Github, Loader2, CheckCircle2, Brain, GitBranch, Trash2, Clock } from 'lucide-react';
 import { ingestRepo, embedRepo } from '../api.js';
 import './IngestScreen.css';
 
@@ -15,6 +15,34 @@ export default function IngestScreen({ onIngestComplete }) {
   const [repoUrl, setRepoUrl] = useState('');
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [savedRepos, setSavedRepos] = useState([]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('codebaseqa_saved_repos');
+    if (saved) {
+      try {
+        setSavedRepos(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved repos", e);
+      }
+    }
+  }, []);
+
+  const saveRepoToLocal = (info) => {
+    const currentSaved = JSON.parse(localStorage.getItem('codebaseqa_saved_repos') || '[]');
+    // Remove if already exists to put it at the top
+    const filtered = currentSaved.filter(r => r.name !== info.name);
+    const newSaved = [info, ...filtered];
+    localStorage.setItem('codebaseqa_saved_repos', JSON.stringify(newSaved));
+    setSavedRepos(newSaved);
+  };
+
+  const handleDeleteSavedRepo = (e, repoId) => {
+    e.stopPropagation();
+    const newSaved = savedRepos.filter(r => r.name !== repoId);
+    localStorage.setItem('codebaseqa_saved_repos', JSON.stringify(newSaved));
+    setSavedRepos(newSaved);
+  };
 
   const handleIngest = async () => {
     if (!repoUrl.trim()) {
@@ -37,6 +65,7 @@ export default function IngestScreen({ onIngestComplete }) {
       await embedRepo(info.name);
 
       setStatus('ready');
+      saveRepoToLocal(info);
       await new Promise((resolve) => setTimeout(resolve, 600));
 
       onIngestComplete(info);
@@ -125,6 +154,36 @@ export default function IngestScreen({ onIngestComplete }) {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {!isIngesting && savedRepos.length > 0 && (
+          <div className="saved-repos-container">
+            <div className="saved-repos-header">
+              <Clock size={16} className="saved-repos-icon" />
+              <h3 className="saved-repos-title">Previously Indexed</h3>
+            </div>
+            <div className="saved-repos-list">
+              {savedRepos.map((repo) => (
+                <div 
+                  key={repo.name} 
+                  className="saved-repo-item"
+                  onClick={() => onIngestComplete(repo)}
+                >
+                  <div className="saved-repo-info">
+                    <span className="saved-repo-name">{repo.owner}/{repo.url.split('/').pop()}</span>
+                    <span className="saved-repo-id">ID: {repo.name}</span>
+                  </div>
+                  <button 
+                    className="saved-repo-delete"
+                    onClick={(e) => handleDeleteSavedRepo(e, repo.name)}
+                    title="Remove from history"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
